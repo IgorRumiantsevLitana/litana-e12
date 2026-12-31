@@ -850,6 +850,25 @@ if(IS_GAS){
   tqLoad=async f=>{const c=LS.get("e12.tq",null);if(c&&c.length===TN)TQ=c;try{const q=await gas("apiEco",S.project,me(),S.pin||"","tq",{});if(q&&q.length===TN){TQ=q;LS.set("e12.tq",q)}}catch(e){}if(TQ.length&&f)f();else if(f)toast(t("offl"))};
   const _g=VIEWS.train;VIEWS.train=()=>{if(!TQ.length)tqLoad();return _g()};
 }
+/* ---------- "How to do it right": the step-by-step 3D opens at once; the general model and the instruction are one tap away ---------- */
+const S3D=new Set(["E12_SOCKET","E90_FA_basket","Firestop_EI60","Roxtec_Roof","Floor_box","DALI_luminaire","Fire_damper","FA_detector","LV_tray","MCP_strobe","ASD_VESDA","Panel_terminations","IU_interface","Exit_sign","Labelling","Smoke_control_panel","Isolator_equipment_connection","Testing","PAVA"]);
+{const X={s3All:["Общая модель","General model","Bendras modelis","Genel model"],s3Load:["Загружаю 3D по шагам…","Loading the step-by-step 3D…","Įkeliamas 3D žingsniais…","Adım adım 3D yükleniyor…"],s3Err:["3D не загрузился. Проверь интернет и попробуй ещё раз.","The 3D did not load. Check the connection and try again.","3D neįsikėlė. Patikrink ryšį ir bandyk dar kartą.","3D yüklenmedi. Bağlantıyı kontrol et ve yeniden dene."],s3Sub:["3D по шагам · Инструкция","Step-by-step 3D · Instruction","3D žingsniais · Instrukcija","Adım adım 3D · Talimat"]};["ru","en","lt","tr"].forEach((l,i)=>{for(const k in X)I18N[l][k]=X[k][i]})}
+if(IS_GAS){
+  const u8=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u},GZ=typeof DecompressionStream!=="undefined";
+  const unz=async u=>GZ?await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text():new TextDecoder().decode(u);
+  /* the page stays on the phone after the first time */
+  const get=async k=>{const url="/s/"+k+(GZ?"":"_raw");let c=null;try{c=await caches.open("rp-steps1");const h=await c.match(url);if(h)return unz(new Uint8Array(await h.arrayBuffer()))}catch(e){c=null}
+    const u=u8(await gas("apiEco",S.project,me(),S.pin||"","step",{k,raw:!GZ})),t=await unz(u);try{if(c)await c.put(url,new Response(u))}catch(e){}return t};
+  const _b=benchOpen;benchOpen=async function(k){if(!S3D.has(k))return _b(k);const L=await loadLib(),b=L.bm[k],ov=viewer(b.name),l=b.pdf[S.lang]?S.lang:"en";ov.el.querySelectorAll(".vbar button").forEach((x,i)=>{if(i<2)x.remove()});
+    ov.body.innerHTML=`<div class="s3"><div class="s3b"><button class="btn sec" id="s3p">${t("instr")} (${l.toUpperCase()})</button><button class="btn sec" id="s3g">${t("s3All")}</button></div><div class="s3m"><span class="spin"></span> ${t("s3Load")}</div></div>`;
+    ov.body.querySelector("#s3p").onclick=()=>openPdf(b.pdf[l],b.name+" · "+l.toUpperCase());ov.body.querySelector("#s3g").onclick=()=>_b(k);const m=ov.body.querySelector(".s3m");
+    try{let h=await get(k);if(!ov.el.isConnected)return;
+      h=h.split("location.search").join(JSON.stringify("?lang="+S.lang)).replace("</head>","<style>header{background:#3d2c1a!important}#langs button.on{color:#3d2c1a!important}</style></head>");
+      /* the page runs separately from the app: it cannot read the PIN or the saved data */
+      const f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts");f.setAttribute("title",b.name);f.srcdoc=h;m.replaceWith(f)}
+    catch(e){if(ov.el.isConnected)m.textContent=t("s3Err")}};
+  {const _r=render;render=function(){if(S.screen==="bench"&&S.tab.benchHtml)S.tab.benchHtml=S.tab.benchHtml.split(t("model3d")+" · "+t("instr")).join(t("s3Sub"));return _r()}}
+}
 /* ---------- links from QR codes ---------- */
 (async()=>{const q=new URLSearchParams(location.search),p=q.get("panel"),d=q.get("doc");
   if(p){if(!LS.get("e12.lang",null))S.lang="en";S.screen="pub";S.project="HEL17";if(DATA||!IS_GAS)render();try{PUB=(IS_GAS?await gas("apiPanel","HEL17",p,q.get("k")||""):await ecoDemo.panel(p,q.get("k")||""))||false}catch(e){PUB=false}render();return}

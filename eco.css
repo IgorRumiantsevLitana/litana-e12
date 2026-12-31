@@ -130,3 +130,6 @@ h2{border:0;padding:0;font-size:15px;color:var(--ink)}
 .vd{width:100%;aspect-ratio:16/9;border-radius:14px;background:#2e2113;display:block}
 .tp{height:8px;border-radius:5px;background:#e6dccb;overflow:hidden;margin-bottom:12px}.tp i{display:block;height:100%;background:var(--navy)}
 .opts{display:grid;gap:10px}.opts button{display:flex;gap:13px;align-items:center;text-align:left;min-height:64px;padding:14px 16px;border:2px solid transparent;background:#fff;border-radius:16px;box-shadow:var(--sh);font:inherit;font-size:16.500px;line-height:1.35;color:inherit;cursor:pointer}.opts button i{width:24px;height:24px;border-radius:50%;border:2px solid #b9ab94;flex:none}.opts button.on{border-color:var(--navy);background:#fdf3ec}.opts button.on i{border:8px solid var(--navy)}
+
+/* step-by-step 3D */
+.s3{display:flex;flex-direction:column;height:100%;min-height:calc(100vh - 60px);min-height:calc(100dvh - 60px)}.s3b{display:flex;gap:8px;padding:8px 10px;background:#3d2c1a}.s3b .btn{min-height:44px;padding:8px 10px;font-size:15px}.s3 iframe{flex:1;width:100%;border:0;background:#f4f6f8}.s3m{padding:24px;color:#f5ead6}
